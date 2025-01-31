@@ -1,0 +1,22 @@
+<h2 class="greenText">Welcome to Just taste it</h2>
+<h3 class="greenText">The best place to find your next favorite dish</h3>
+
+<div class="wrapper">
+  <div *ngIf="meal" class="container">
+    <img
+      [src]="meal.strMealThumb"
+      alt="{{ meal.strMeal }}"
+      class="recipe-image"
+    />
+    <h3 class="recipe-name">{{ meal.strMeal }}</h3>
+    <p class="area">{{ meal.strArea }}</p>
+    <p class="recipe-category">{{ meal.strCategory }}</p>
+    <button
+      type="button"
+      class="more-recipe"
+      [routerLink]="['/meal', meal.idMeal]"
+    >
+      View recipe
+    </button>
+  </div>
+</div>
