@@ -22,7 +22,7 @@ h2{
     border: 2px solid #42be48;
     background-color: #eee;
     width: 700px;
-    height: 500px;
+    height: 550px;
     padding: 20px 40px;
     border-radius: 5px;
 }
@@ -63,5 +63,5 @@ padding: 1px;
 }
 
 .errorInput{
-    border: 2px solid red;
+    color:  red;
 }

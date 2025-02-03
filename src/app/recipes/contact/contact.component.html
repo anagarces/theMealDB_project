@@ -1,14 +1,19 @@
-<main>
-  <h2>Contact us</h2>
-  <div class="wrapper">
-    <form id="formulario">
+<form #contactForm="ngForm" (ngSubmit)="sendForm()">
+  <main>
+    <h2>Contact us</h2>
+    <div class="wrapper">
       <label for="nameField">Name*:</label>
       <input
         type="text"
         name="nameField"
         id="nameField"
         placeholder="Your Full Name"
+        [(ngModel)]="contact.fullName"
+        [formControl]="fullNameControl"
       />
+      <div *ngIf="fullNameControl.invalid && fullNameControl.touched">
+        <p class="errorInput">full name required</p>
+      </div>
 
       <label for="emailField">Email*:</label>
       <input
@@ -16,7 +21,12 @@
         name="emailField"
         id="emailField"
         placeholder="Your Email Address"
+        [(ngModel)]="contact.email"
+        [formControl]="emailControl"
       />
+      <div *ngIf="emailControl.invalid && emailControl.touched">
+        <p class="errorInput">valid email required</p>
+      </div>
 
       <label for="subjectField">Subject*:</label>
       <input
@@ -24,21 +34,38 @@
         name="subjectField"
         id="subjectField"
         placeholder="Reason for Contacting"
+        [(ngModel)]="contact.subject"
+        [formControl]="subjectControl"
       />
+      <div *ngIf="subjectControl.invalid && subjectControl.touched">
+        <p class="errorInput">subject required</p>
+      </div>
 
       <label for="message">Message:</label>
       <textarea
         name="message"
         id="message"
         placeholder="Your Message or Questions"
+        [(ngModel)]="contact.message"
       ></textarea>
       <label for="suscribe"> Subscribe to our Newsletter </label>
       <input type="checkbox" name="suscribe" value="suscribe" />
-    </form>
 
-    <div class="botones">
-      <button class="button" type="button">Cancel</button>
-      <button class="button" type="submit" id="submit">Send</button>
+      <div class="botones">
+        <button class="button" type="button" (click)="cancel()">Cancel</button>
+        <button
+          class="button"
+          type="submit"
+          id="submit"
+          [disabled]="
+            !fullNameControl.valid ||
+            !emailControl.valid ||
+            !subjectControl.valid
+          "
+        >
+          Send
+        </button>
+      </div>
     </div>
-  </div>
-</main>
+  </main>
+</form>

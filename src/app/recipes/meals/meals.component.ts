@@ -13,7 +13,8 @@ export class MealsComponent implements OnInit {
     private recipesService: RecipesService){}
 
   ngOnInit(): void {
-   
   }
+
+  
 
 }
