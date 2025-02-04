@@ -12,7 +12,9 @@
         [formControl]="fullNameControl"
       />
       <div *ngIf="fullNameControl.invalid && fullNameControl.touched">
-        <p class="errorInput">full name required</p>
+        <p class="errorInput">
+          Full name required. No numbers or blank spaces.
+        </p>
       </div>
 
       <label for="emailField">Email*:</label>
@@ -25,7 +27,7 @@
         [formControl]="emailControl"
       />
       <div *ngIf="emailControl.invalid && emailControl.touched">
-        <p class="errorInput">valid email required</p>
+        <p class="errorInput">Valid email required: example@example.com</p>
       </div>
 
       <label for="subjectField">Subject*:</label>
@@ -38,7 +40,7 @@
         [formControl]="subjectControl"
       />
       <div *ngIf="subjectControl.invalid && subjectControl.touched">
-        <p class="errorInput">subject required</p>
+        <p class="errorInput">Subject required. Fill in it.</p>
       </div>
 
       <label for="message">Message:</label>
@@ -49,7 +51,12 @@
         [(ngModel)]="contact.message"
       ></textarea>
       <label for="suscribe"> Subscribe to our Newsletter </label>
-      <input type="checkbox" name="suscribe" value="suscribe" />
+      <input
+        type="checkbox"
+        name="suscribe"
+        value="suscribe"
+        [(ngModel)]="contact.subscribe"
+      />
 
       <div class="botones">
         <button class="button" type="button" (click)="cancel()">Cancel</button>

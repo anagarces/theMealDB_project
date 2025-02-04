@@ -1,36 +1,38 @@
-<div class="wrapperInstructions">
-  <div *ngIf="meal" class="containerRecipe">
-    <img
-      [src]="meal.strMealThumb"
-      alt="{{ meal.strMeal }}"
-      class="recipe-image"
-    />
-    <h3 class="recipe-name">{{ meal.strMeal }}</h3>
-    <p class="area">{{ meal.strArea }}</p>
-    <p class="recipe-category">{{ meal.strCategory }}</p>
-    <div class="buttonContainer">
-      <a href="">
-        <button class="buttonEnlace">Source</button>
-      </a>
-      <a href="">
-        <button class="buttonEnlace">Youtube</button>
-      </a>
+<main>
+  <div class="wrapperInstructions">
+    <div *ngIf="meal" class="containerRecipe">
+      <img
+        [src]="meal.strMealThumb"
+        alt="{{ meal.strMeal }}"
+        class="recipe-image"
+      />
+      <h3 class="recipe-name">{{ meal.strMeal }}</h3>
+      <p class="area">{{ meal.strArea }}</p>
+      <p class="recipe-category">{{ meal.strCategory }}</p>
+      <div class="buttonContainer">
+        <a href="">
+          <button class="buttonEnlace">Source</button>
+        </a>
+        <a href="">
+          <button class="buttonEnlace">Youtube</button>
+        </a>
+      </div>
+    </div>
+
+    <div class="containerIngredients">
+      <h3>Ingrendients</h3>
+      <ul>
+        <li *ngFor="let ingredient of ingredients">
+          {{ ingredient }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="containerInstructions">
+      <h2 class="titleContainer">Instructions</h2>
+      <p class="instructions">
+        {{ meal.strInstructions }}
+      </p>
     </div>
   </div>
-
-  <div class="containerIngredients">
-    <h3>Ingrendients</h3>
-    <ul>
-      <li *ngFor="let ingredient of ingredients">
-        {{ ingredient }}
-      </li>
-    </ul>
-  </div>
-
-  <div class="containerInstructions">
-    <h2 class="titleContainer">Instructions</h2>
-    <p class="instructions">
-      {{ meal.strInstructions }}
-    </p>
-  </div>
-</div>
+</main>

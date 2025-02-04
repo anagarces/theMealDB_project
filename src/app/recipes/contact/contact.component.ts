@@ -17,9 +17,10 @@ export class ContactComponent implements OnInit{
   }
 
 //validators
-    fullNameControl = new FormControl('', Validators.required);
+    fullNameControl = new FormControl('', [Validators.required, Validators.pattern(/^(?! )[A-Za-zÁÉÍÓÚáéíóúÑñ]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñ]+)*$/)]); //sin numeros ni espacios al principio o final
     emailControl = new FormControl('', [Validators.required, Validators.email]);
-    subjectControl = new FormControl('', [Validators.required])
+    subjectControl = new FormControl('', [Validators.required, Validators.pattern(/^(?! )[A-Za-zÁÉÍÓÚáéíóúÑñ0-9]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñ0-9]+)*$/)]);
+    message = new FormControl('');
     
     constructor(){}
 

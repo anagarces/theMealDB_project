@@ -87,8 +87,6 @@ footer p{
   gap: 20px;
   align-items: center;
   width: 100%;
-  
-  
 }
 
 .wrapperInstructions{
@@ -115,12 +113,16 @@ footer p{
   margin-top: 40px;
 }
 
+
 .recipe-image{
   width: 100%;
   height: auto;
   margin-bottom: 0px;
 }
 
+.recipe-name{
+  font-weight: bolder;
+}
 
 
 .recipe-name, .area, .recipe-category{

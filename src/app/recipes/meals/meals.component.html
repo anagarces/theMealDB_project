@@ -1,1 +1,42 @@
-<p>meals works!</p>
+<h3 class="greenText">Meals</h3>
+<p>Click on a category to see all the meals</p>
+
+<div class="botonera">
+  <button
+    class="buttonsList"
+    *ngFor="let letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')"
+    (click)="getMealsByLetter(letter)"
+  >
+    {{ letter }}
+  </button>
+</div>
+
+<!--si hay recetas, se muestran-->
+<div *ngIf="meals.length > 0">
+  <div class="wrapperList">
+    <div *ngFor="let meal of meals" class="recipe">
+      <div *ngIf="meal" class="containerList">
+        <img
+          [src]="meal.strMealThumb"
+          alt="{{ meal.strMeal }}"
+          class="recipe-image"
+        />
+        <h3 class="recipe-name">{{ meal.strMeal }}</h3>
+        <p class="area">{{ meal.strArea }}</p>
+        <p class="recipe-category">{{ meal.strCategory }}</p>
+        <button
+          type="button"
+          class="more-recipe"
+          [routerLink]="['/meal', meal.idMeal]"
+        >
+          View recipe
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Si no hay recetas -->
+<div *ngIf="meals.length === 0">
+  <p>No se encontraron recetas</p>
+</div>
